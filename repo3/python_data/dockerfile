@@ -1,7 +1,0 @@
-FROM python:3.11-slim
-
-RUN pip install --no-cache-dir pandas duckdb==1.5.0 openpyxl xlsxwriter
-
-WORKDIR /app
-
-CMD ["python"]
