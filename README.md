@@ -34,8 +34,6 @@ Un vin est jugé **premium** quand le z-score de son prix dépasse 2 (prix signi
 
 Chaque étape est suivie d'un contrôle DuckDB ; en cas d'échec, une alerte est levée et le flow s'arrête proprement plutôt que de propager des données invalides.
 
-<img src="docs/schema.svg" alt="Schéma détaillé : ingestion, nettoyage, jointure, calculs, export" width="100%">
-
 1. **Récupération des fichiers** — en entrée du flow, ou téléchargés depuis AWS S3 si absents
 2. **Ingestion** — conversion Excel → Parquet (DuckDB) + test de schéma
 3. **Nettoyage** — suppression des doublons et lignes invalides, avec un fichier `*_rejected_rows` pour tracer les rejets, puis re-test
